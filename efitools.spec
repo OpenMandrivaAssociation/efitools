@@ -11,6 +11,7 @@ Source0:	https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git/snaps
 Patch0:		fix-spelling-error.patch
 Patch1:		efitools-fix-linking.patch
 ExclusiveArch:	%{efi}
+BuildRequires:	make
 BuildRequires:	efi-srpm-macros
 BuildRequires:	help2man
 BuildRequires:	gnu-efi
