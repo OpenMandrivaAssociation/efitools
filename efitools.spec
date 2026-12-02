@@ -39,7 +39,8 @@ sed -i -e 's/-fno-toplevel-reorder//g' Make.rules
 
 %build
 %set_build_flags
-%make_build -j1
+# /usr/bin/ld is lld, which does not emit an EFI image gnu-efi objcopy can sign.
+%make_build -j1 LD=ld.bfd
 
 %install
 %make_install DOCDIR=%{buildroot}%{_docdir}/%{name}/ CFLAGS="%{optflags}"
