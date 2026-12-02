@@ -43,7 +43,7 @@ sed -i -e 's/-fno-toplevel-reorder//g' Make.rules
 %make_build -j1 LD=ld.bfd
 
 %install
-%make_install DOCDIR=%{buildroot}%{_docdir}/%{name}/ CFLAGS="%{optflags}"
+%make_install DOCDIR=%{buildroot}%{_docdir}/%{name}/ CFLAGS="%{optflags}" LD=ld.bfd
 
 # Remove COPYING and README installed by "make install"
 # Those two files are packaged later.
