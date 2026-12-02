@@ -10,6 +10,7 @@ URL:		https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git
 Source0:	https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git/snapshot/efitools-%{version}.tar.gz
 Patch0:		fix-spelling-error.patch
 Patch1:		efitools-fix-linking.patch
+Patch2:		efitools-1.9.2-openssl4.patch
 ExclusiveArch:	%{efi}
 BuildRequires:	make
 BuildRequires:	efi-srpm-macros

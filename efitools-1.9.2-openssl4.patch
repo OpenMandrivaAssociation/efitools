@@ -1,0 +1,22 @@
+--- a/lib/openssl_sign.c
++++ b/lib/openssl_sign.c
+@@ -111,6 +111,11 @@
+ static EVP_PKEY *
+ read_engine_private_key(char *engine, char *keyfile)
+ {
++#if OPENSSL_VERSION_MAJOR >= 4
++	fprintf(stderr, "OpenSSL engines were removed (requested '%s')\n", engine);
++	return NULL;
++#else
++
+ 	UI_METHOD *ui;
+ 	ENGINE *e;
+ 	EVP_PKEY *pkey = NULL;
+@@ -144,6 +149,7 @@
+  out_free:
+ 	ENGINE_free(e);
+ 	return pkey;
++#endif
+ }
+ 
+ EVP_PKEY *
