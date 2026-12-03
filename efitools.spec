@@ -36,6 +36,9 @@ for systems with secure boot bioses
 
 # (tpg) fix build with LLVM/clang
 sed -i -e 's/-fno-toplevel-reorder//g' Make.rules
+# gnu-efi 3.0.16+ already emits a PE. -O binary drops the DOS header, so
+# sbsign rejects the image. The default target is efi-app-$(ARCH).
+sed -i '/ifeq ($(ARCH),aarch64)/,/endif/s/^[[:space:]]*FORMAT = -O binary$//' Make.rules
 
 %build
 %set_build_flags
