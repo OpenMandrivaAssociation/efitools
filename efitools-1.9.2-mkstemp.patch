@@ -1,0 +1,15 @@
+--- a/lib/kernel_efivars.c
++++ b/lib/kernel_efivars.c
+@@ -37,7 +37,11 @@
+ 
+ 	if (kernel_efi_path)
+ 		return;
+-	mktemp(fname);
++	/* mktemp() is not declared when _XOPEN_SOURCE is 700. */
++	fd = mkstemp(fname);
++	if (fd < 0)
++		exit(1);
++	close(fd);
+ 	snprintf(cmdline, sizeof(cmdline), "mount -l > %s", fname);
+ 	ret = system(cmdline);
+ 	if (WEXITSTATUS(ret) != 0)
