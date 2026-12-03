@@ -39,6 +39,8 @@ sed -i -e 's/-fno-toplevel-reorder//g' Make.rules
 # gnu-efi 3.0.16+ already emits a PE. -O binary drops the DOS header, so
 # sbsign rejects the image. The default target is efi-app-$(ARCH).
 sed -i '/ifeq ($(ARCH),aarch64)/,/endif/s/^[[:space:]]*FORMAT = -O binary$//' Make.rules
+# --target also forces the input format. binutils 2.47 then rejects the ELF .so.
+sed -i 's/--target=efi-app-\$(ARCH)/-O efi-app-$(ARCH)/' Make.rules
 
 %build
 %set_build_flags
