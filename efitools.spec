@@ -43,8 +43,9 @@ sed -i -e 's/-fno-toplevel-reorder//g' Make.rules
 sed -i '/ifeq ($(ARCH),aarch64)/,/endif/s/^[[:space:]]*FORMAT = -O binary$//' Make.rules
 # --target also forces the input format. binutils 2.47 then rejects the ELF .so.
 sed -i 's/--target=efi-app-\$(ARCH)/-O efi-app-$(ARCH)/' Make.rules
-# strptime() is only declared when this feature macro is set.
-sed -i 's/^CFLAGS[[:space:]]*=/& -D_XOPEN_SOURCE=700/' Make.rules
+# strptime() needs _XOPEN_SOURCE. That macro hides u_char and u_int,
+# which the EFI OID table uses, so keep the default BSD typedefs too.
+sed -i 's/^CFLAGS[[:space:]]*=/& -D_XOPEN_SOURCE=700 -D_DEFAULT_SOURCE/' Make.rules
 
 %build
 %set_build_flags
